@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+  <rect width="900" height="900" fill="#0B0D11"/>
+  <radialGradient id="g1" cx="50%" cy="45%" r="58%">
+    <stop offset="0%" stop-color="#D4A359" stop-opacity="0.22"/>
+    <stop offset="55%" stop-color="#E05D44" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#0B0D11" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="900" height="900" fill="url(#g1)"/>
+  <g stroke="#F4F2ED" stroke-opacity="0.07" stroke-width="1">
+    <path d="M90 0V900M270 0V900M450 0V900M630 0V900M810 0V900"/>
+    <path d="M0 90H900M0 270H900M0 450H900M0 630H900M0 810H900"/>
+  </g>
+  <circle cx="450" cy="450" r="325" stroke="#D4A359" stroke-opacity="0.24" stroke-dasharray="5 9"/>
+  <circle cx="450" cy="450" r="220" stroke="#F4F2ED" stroke-opacity="0.14"/>
+  <rect x="145" y="190" width="610" height="520" rx="16" fill="#12151C" stroke="#F4F2ED" stroke-opacity="0.18"/>
+  <rect x="145" y="190" width="610" height="52" rx="16" fill="#171B24"/>
+  <circle cx="182" cy="216" r="5" fill="#E05D44"/>
+  <circle cx="202" cy="216" r="5" fill="#D4A359"/>
+  <circle cx="222" cy="216" r="5" fill="#7DD3FC"/>
+  <text x="252" y="221" fill="#F4F2ED" fill-opacity="0.72" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">RELAY // NDR EXCEPTION WORKSPACE</text>
+  <rect x="180" y="274" width="230" height="398" rx="10" fill="#161922" stroke="#F4F2ED" stroke-opacity="0.1"/>
+  <rect x="200" y="300" width="132" height="22" rx="4" fill="#D4A359" fill-opacity="0.18" stroke="#D4A359" stroke-opacity="0.55"/>
+  <text x="212" y="315" fill="#D4A359" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">ACTION REQUIRED</text>
+  <rect x="200" y="344" width="190" height="68" rx="8" fill="#1D222E" stroke="#D4A359" stroke-opacity="0.45"/>
+  <rect x="216" y="362" width="110" height="10" rx="4" fill="#F4F2ED" fill-opacity="0.88"/>
+  <rect x="216" y="382" width="145" height="8" rx="4" fill="#8E939E" fill-opacity="0.55"/>
+  <rect x="200" y="428" width="190" height="68" rx="8" fill="#181C26" stroke="#F4F2ED" stroke-opacity="0.08"/>
+  <rect x="216" y="446" width="95" height="10" rx="4" fill="#F4F2ED" fill-opacity="0.5"/>
+  <rect x="216" y="466" width="130" height="8" rx="4" fill="#8E939E" fill-opacity="0.4"/>
+  <rect x="200" y="512" width="190" height="68" rx="8" fill="#181C26" stroke="#F4F2ED" stroke-opacity="0.08"/>
+  <rect x="216" y="530" width="125" height="10" rx="4" fill="#F4F2ED" fill-opacity="0.5"/>
+  <rect x="216" y="550" width="110" height="8" rx="4" fill="#8E939E" fill-opacity="0.4"/>
+  <rect x="434" y="274" width="286" height="245" rx="10" fill="#161922" stroke="#F4F2ED" stroke-opacity="0.1"/>
+  <text x="456" y="308" fill="#8E939E" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">EXCEPTION TIMELINE</text>
+  <path d="M468 345V485" stroke="#F4F2ED" stroke-opacity="0.2" stroke-width="2"/>
+  <circle cx="468" cy="345" r="7" fill="#E05D44"/>
+  <circle cx="468" cy="415" r="7" fill="#D4A359"/>
+  <circle cx="468" cy="485" r="7" fill="#7DD3FC"/>
+  <rect x="492" y="336" width="170" height="10" rx="4" fill="#F4F2ED" fill-opacity="0.82"/>
+  <rect x="492" y="354" width="120" height="7" rx="3.5" fill="#8E939E" fill-opacity="0.55"/>
+  <rect x="492" y="406" width="150" height="10" rx="4" fill="#F4F2ED" fill-opacity="0.75"/>
+  <rect x="492" y="424" width="185" height="7" rx="3.5" fill="#8E939E" fill-opacity="0.55"/>
+  <rect x="492" y="476" width="165" height="10" rx="4" fill="#7DD3FC" fill-opacity="0.9"/>
+  <rect x="434" y="540" width="286" height="132" rx="10" fill="#161922" stroke="#D4A359" stroke-opacity="0.32"/>
+  <rect x="456" y="566" width="118" height="36" rx="6" fill="#D4A359"/>
+  <text x="476" y="589" fill="#0B0D11" font-family="Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="1">REATTEMPT</text>
+  <rect x="586" y="566" width="112" height="36" rx="6" stroke="#F4F2ED" stroke-opacity="0.4"/>
+  <text x="615" y="589" fill="#F4F2ED" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">DISPUTE</text>
+  <rect x="456" y="624" width="220" height="8" rx="4" fill="#8E939E" fill-opacity="0.4"/>
+</svg>

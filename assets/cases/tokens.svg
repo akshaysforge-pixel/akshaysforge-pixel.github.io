@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#0B0D11"/>
+  <g stroke="#F4F2ED" stroke-opacity="0.07">
+    <path d="M80 0V1000M240 0V1000M400 0V1000M560 0V1000M720 0V1000"/>
+    <path d="M0 100H800M0 300H800M0 500H800M0 700H800M0 900H800"/>
+  </g>
+  <text x="80" y="130" fill="#D4A359" font-family="Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="3">DESIGN TOKENS // SYSTEM</text>
+  <rect x="80" y="180" width="290" height="180" rx="10" fill="#D4A359"/>
+  <text x="108" y="328" fill="#0B0D11" font-family="Arial, sans-serif" font-size="22" font-weight="900">--brass #D4A359</text>
+  <rect x="410" y="180" width="310" height="180" rx="10" fill="#E05D44"/>
+  <text x="438" y="328" fill="#F4F2ED" font-family="Arial, sans-serif" font-size="22" font-weight="900">--signal #E05D44</text>
+  <rect x="80" y="395" width="310" height="180" rx="10" fill="#161922" stroke="#F4F2ED" stroke-opacity="0.25"/>
+  <text x="108" y="542" fill="#F4F2ED" font-family="Arial, sans-serif" font-size="22" font-weight="800">--surface #161922</text>
+  <rect x="410" y="395" width="310" height="180" rx="10" fill="#7DD3FC"/>
+  <text x="438" y="542" fill="#0B0D11" font-family="Arial, sans-serif" font-size="22" font-weight="900">--sky #7DD3FC</text>
+  <rect x="80" y="620" width="640" height="270" rx="10" fill="#12151C" stroke="#F4F2ED" stroke-opacity="0.16"/>
+  <text x="116" y="690" fill="#F4F2ED" font-family="Arial, sans-serif" font-size="68" font-weight="900" letter-spacing="-2">Aa Bb Cc</text>
+  <text x="116" y="754" fill="#8E939E" font-family="Arial, sans-serif" font-size="22" font-weight="600">Type scale · 8px grid · WCAG AA contrast</text>
+  <rect x="116" y="802" width="180" height="44" rx="6" fill="#F4F2ED"/>
+  <text x="148" y="830" fill="#0B0D11" font-family="Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1">FIGMA LIB</text>
+</svg>

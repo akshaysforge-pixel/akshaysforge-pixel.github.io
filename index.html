@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" class="is-entered">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akshay S — UI/UX &amp; Visual Designer</title>
+<meta name="description" content="Akshay S, UI/UX and Visual Designer based in Bengaluru. User flows, design systems, interactive prototyping, and product case studies.">
+<meta name="theme-color" content="#08090B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090B'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23D4A359' font-family='Arial,sans-serif' font-size='28' font-weight='900'%3EAS%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/fall/000.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ CHROME ============ -->
+<header class="nav">
+  <button class="nav-menu" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="nav-mark" href="#top" data-jump="top">Akshay S® <em>UI/UX &amp; visual designer</em></a>
+  <div class="nav-right">
+    <a class="nav-talk" href="#work" data-jump="work">Work</a>
+    <a class="nav-talk" href="#contact" data-jump="contact">Contact</a>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-hidden="true">
+  <ol class="menu-list">
+    <li><a href="#top" data-jump="story:0" data-img="assets/fall/060.webp"><span>The brief</span></a></li>
+    <li><a href="#top" data-jump="story:.53" data-img="assets/fall/210.webp"><span>The noise</span></a></li>
+    <li><a href="#top" data-jump="story:.77" data-img="assets/fall/340.webp"><span>Structure</span></a></li>
+    <li><a href="#work" data-jump="work" data-img="assets/cases/relay.png"><span>Selected work</span></a></li>
+    <li><a href="#about" data-jump="about" data-img="assets/cases/tokens.svg"><span>Approach</span></a></li>
+    <li><a href="#portal" data-jump="portal" data-img="assets/portal/072.webp"><span>Threshold</span></a></li>
+    <li><a href="#contact" data-jump="contact" data-img="assets/cases/wattwise-overview.png"><span>Contact</span></a></li>
+  </ol>
+  <div class="menu-preview" aria-hidden="true"><img alt="" src="assets/fall/060.webp"></div>
+  <p class="menu-foot">Press Esc to close</p>
+</nav>
+
+<div class="hud" aria-hidden="true">
+  <div class="hud-chapter"><span class="hud-num">01</span><span class="hud-name">The brief</span></div>
+  <div class="hud-bar"><i></i></div>
+  <div class="hud-read">Clarity 0%</div>
+</div>
+
+<div class="grid-guide" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main id="top">
+
+  <!-- ============ STORY: brief → clarity → noise → structure → index ============ -->
+  <section class="story" id="story" aria-label="Intro sequence">
+    <div class="stage">
+      <div class="stage-inner">
+        <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
+
+        <div class="world world--back" aria-hidden="true"><div class="cam"></div></div>
+
+        <div class="index-name" aria-hidden="true">Akshay S</div>
+
+        <div class="film" id="film"><canvas id="filmCanvas" aria-label="A silhouetted figure descends through a shaft of light, clears the surrounding noise, and stands in focus"></canvas></div>
+        <div class="vignette" aria-hidden="true"></div>
+
+        <div class="index-tiles" id="tiles">
+          <button class="tile" data-go="0" data-x="-.30" data-y="-.25" data-s=".24" data-ar="1.2" data-z="-120" data-d="0"><img src="assets/cases/relay.png" alt="Relay NDR operations workspace"><span class="tile-cap">Relay — Operations</span></button>
+          <button class="tile" data-go="2" data-x="-.33" data-y=".18" data-s=".12" data-ar="1" data-z="40" data-d=".18"><img src="assets/cases/wattwise-overview.png" alt="Wattwise building energy intelligence"><span class="tile-cap">Wattwise — Telemetry</span></button>
+          <button class="tile" data-go="1" data-x=".31" data-y=".19" data-s=".19" data-ar="1" data-z="-20" data-d=".12"><img src="assets/cases/offhours.png" alt="Off Hours host workspace"><span class="tile-cap">Off Hours — Workspace</span></button>
+          <button class="tile tile--gen gen-sun" data-go="about" data-x="-.07" data-y="-.43" data-s=".11" data-ar="1.3" data-z="-260" data-d=".26"><span class="tile-cap">Design Tokens</span></button>
+          <button class="tile" data-go="2" data-x=".06" data-y=".43" data-s=".13" data-ar="1" data-z="-200" data-d=".3"><img src="assets/fall/205.webp" alt="Energy clarity sequence"><span class="tile-cap">Wattwise — Anomaly Review</span></button>
+          <button class="tile is-mono" data-go="0" data-x="-.46" data-y="-.02" data-s=".15" data-ar=".75" data-z="-320" data-d=".22"><img src="assets/fall/210.webp" alt="Signal synthesis frame"><span class="tile-cap">Relay — Exception Triage</span></button>
+          <button class="tile" data-go="1" data-x=".47" data-y="-.03" data-s=".13" data-ar=".7" data-z="-280" data-d=".34"><img src="assets/cases/offhours-mobile.png" alt="Off Hours mobile discovery"><span class="tile-cap">Off Hours — Discovery</span></button>
+          <button class="tile tile--gen gen-type" data-go="about" data-x="-.20" data-y=".41" data-s=".10" data-ar=".8" data-z="-160" data-d=".38"><b>UI/UX</b><span class="tile-cap">Design Systems</span></button>
+          <button class="tile is-iris" data-go="2" data-x=".19" data-y="-.42" data-s=".10" data-ar="1" data-z="-220" data-d=".42"><img src="assets/portal/036.webp" alt="Threshold doorway frame"><span class="tile-cap">Wattwise — Design System</span></button>
+        </div>
+
+        <div class="world world--front" aria-hidden="true"><div class="cam"></div></div>
+        <div class="world world--ui"><div class="cam"></div></div>
+
+        <div class="rise" aria-hidden="true"><span>W</span><span>O</span><span>R</span><span>K</span></div>
+        <div class="shock" aria-hidden="true"></div>
+
+        <div class="hero" id="hero">
+          <p class="hero-intro">UI/UX &amp; Visual Designer · Bengaluru.<br>Structuring complex flows into clear, usable products.</p>
+          <h1 class="hero-name" aria-label="Akshay S"><span class="hn">A</span><span class="hn">K</span><span class="hn">S</span><span class="hn">H</span><span class="hn">A</span><span class="hn">Y</span><span class="hn sp"> </span><span class="hn">S</span></h1>
+          <div class="hero-foot">
+            <button class="hero-cue" data-jump="story:.2"><span>Scroll to explore</span><i></i></button>
+            <button class="hero-skip" data-jump="work">View selected work</button>
+          </div>
+        </div>
+
+        <div class="flash" aria-hidden="true"><b>Clarity</b></div>
+        <div class="flash flash--ember" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SELECTED WORK ============ -->
+  <section class="work" id="work" aria-label="Selected work">
+    <div class="work-stage">
+      <article class="screen" style="--c:var(--accent)">
+        <header class="screen-bar"><span>Product Design Case Study</span><span>Relay — Delivery Exception Workspace</span><span>Case 1 of 3</span></header>
+        <div class="screen-title" aria-hidden="true"><span>Relay&nbsp; Relay&nbsp; Relay&nbsp; Relay&nbsp;</span></div>
+        <div class="disc">
+          <svg class="disc-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring0" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#ring0" textLength="548" lengthAdjust="spacing">Relay — delivery exception workspace, 2026 — NDR triage, reattempt &amp; RTO —</textPath></text></svg>
+          <div class="disc-face"><img src="assets/cases/relay.png" alt="Relay delivery exception workspace overview screen in Figma"></div>
+        </div>
+        <div class="screen-meta">
+          <h3>Relay</h3>
+          <p>A desktop-first operations workspace for Indian D2C commerce teams to triage undelivered shipments, validate reattempts, and preserve auditable case history.</p>
+          <dl><dt>Role</dt><dd>Product design, IA, flows &amp; prototype</dd><dt>Type</dt><dd>Self-initiated case study</dd></dl>
+        </div>
+        <a class="screen-cta magnet" href="https://www.figma.com/design/XyoVaRJwBD4p9gXuAGcDbx/Relay-%E2%80%94-Delivery-Exception-Workspace-%7C-Product-Design-Case-Study--Copy-?node-id=0-1&t=LsCa3ItXIvOUOX6E-1" target="_blank" rel="noopener noreferrer">View project ↗</a>
+        <span class="screen-mark" aria-hidden="true">UX // 01</span>
+      </article>
+
+      <article class="screen" style="--c:var(--cool)">
+        <header class="screen-bar"><span>Product Design Case Study</span><span>Off Hours — Local Experiences Marketplace</span><span>Case 2 of 3</span></header>
+        <div class="screen-title" aria-hidden="true"><span>Off Hours&nbsp; Off Hours&nbsp; Off Hours&nbsp;</span></div>
+        <div class="disc">
+          <svg class="disc-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring1" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#ring1" textLength="548" lengthAdjust="spacing">Off Hours — local experiences marketplace, 2026 — discovery, booking &amp; host workspace —</textPath></text></svg>
+          <div class="disc-face"><img src="assets/cases/offhours.png" alt="Off Hours host workspace overview screen in Figma"></div>
+        </div>
+        <div class="screen-meta">
+          <h3>Off Hours</h3>
+          <p>A local experiences marketplace and host operations workspace connecting Bengaluru makers with small-group weekend sessions, readiness checks, and scheduling.</p>
+          <dl><dt>Role</dt><dd>End-to-end UI/UX, flows &amp; host tools</dd><dt>Type</dt><dd>Product design case study</dd></dl>
+        </div>
+        <a class="screen-cta magnet" href="https://www.figma.com/design/mmF4rvEIBvznvrH4npyf3H/Offhours-%E2%80%94-Local-Experiences-Marketplace-%7C-Product-Design-Case-Study--Copy-?node-id=0-1&t=LsCa3ItXIvOUOX6E-1" target="_blank" rel="noopener noreferrer">View project ↗</a>
+        <span class="screen-mark" aria-hidden="true">UX // 02</span>
+      </article>
+
+      <article class="screen" style="--c:var(--signal)">
+        <header class="screen-bar"><span>Product Design Case Study</span><span>Wattwise — Building Energy Intelligence</span><span>Case 3 of 3</span></header>
+        <div class="screen-title" aria-hidden="true"><span>Wattwise&nbsp; Wattwise&nbsp; Wattwise&nbsp;</span></div>
+        <div class="disc">
+          <svg class="disc-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring2" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#ring2" textLength="548" lengthAdjust="spacing">Wattwise — building energy intelligence, 2026 — explainable telemetry &amp; anomaly review —</textPath></text></svg>
+          <div class="disc-face"><img src="assets/cases/wattwise-overview.png" alt="Wattwise site operational overview screen in Figma"></div>
+        </div>
+        <div class="screen-meta">
+          <h3>Wattwise</h3>
+          <p>Explainable building energy telemetry and human-led anomaly review for multi-block residential facility teams—spanning 19 desktop and tablet screens.</p>
+          <dl><dt>Role</dt><dd>Product UI/UX, design system &amp; flows</dd><dt>Scope</dt><dd>19 screens · Desktop &amp; tablet</dd></dl>
+        </div>
+        <a class="screen-cta magnet" href="https://www.figma.com/design/IPS6IFPz4kgFrkdFbVovyT?node-id=0-1" target="_blank" rel="noopener noreferrer">View project ↗</a>
+        <span class="screen-mark" aria-hidden="true">UX // 03</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about" aria-label="Approach">
+    <p class="manifesto" id="manifesto">Good interface design removes friction before the user ever notices it — turning complex workflows, edge cases, and visual hierarchy into products that read clearly at a glance.</p>
+    <div class="about-cols">
+      <p>BCA in Multimedia &amp; Interactive Technologies from PES University, Bengaluru — grounded in user flows, wireframing, Figma prototyping, and design systems.</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Tools and disciplines">
+    <div class="marquee-row" data-dir="-1"><div class="marquee-track"><span>Figma</span><span class="o">Design Systems</span><span>User Flows</span><span class="o">Prototyping</span><span>Information Architecture</span><span class="o">Usability</span></div></div>
+    <div class="marquee-row" data-dir="1"><div class="marquee-track"><span class="o">SoftServe Global</span><span>Wireframing</span><span class="o">Interaction Design</span><span>Behance</span><span class="o">Responsive UI</span><span>Accessibility</span></div></div>
+  </div>
+
+  <!-- ============ PORTAL ============ -->
+  <section class="portal" id="portal" aria-label="Threshold">
+    <div class="portal-stage">
+      <canvas id="portalCanvas" aria-label="A silhouetted figure stands at a luminous doorway opening through dark clouds"></canvas>
+      <div class="tunnel" aria-hidden="true"><div class="tunnel-cam"></div></div>
+      <div class="portal-shade" aria-hidden="true"></div>
+      <p class="portal-line" data-w=".02,.2">Behind every simple screen is a structured system.</p>
+      <p class="portal-line" data-w=".22,.44">Research, user flows, and visual discipline.</p>
+      <p class="portal-line" data-w=".48,.72">Explore the full work archive.</p>
+      <div class="portal-cta">
+        <h2>Product clarity, interaction craft, and visual systems.</h2>
+        <div class="portal-actions">
+          <a class="btn btn--solid magnet" href="https://www.behance.net/akshays72" target="_blank" rel="noopener noreferrer">View Behance Profile ↗</a>
+          <button class="btn magnet" data-jump="work">Selected Work</button>
+          <button class="btn magnet" data-jump="contact">Contact Details</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <footer class="contact" id="contact">
+    <p class="contact-kicker">Akshay S · UI/UX &amp; Visual Designer · Bengaluru, India</p>
+    <a class="contact-mail magnet" href="mailto:akshay.s.forge@gmail.com">akshay.s.forge@gmail.com</a>
+    <div class="contact-grid">
+      <ul class="contact-social">
+        <li><a href="https://www.behance.net/akshays72" target="_blank" rel="noopener noreferrer">Behance</a></li>
+        <li><a href="tel:+919916570430">+91 9916570430</a></li>
+      </ul>
+      <p class="contact-time">Bengaluru, India<br>UI/UX &amp; Visual Design</p>
+      <button class="contact-again magnet" data-jump="top">Back to top <span aria-hidden="true">↑</span></button>
+    </div>
+    <p class="contact-legal">© 2026 Akshay S. UI/UX &amp; Visual Design Portfolio.</p>
+  </footer>
+</main>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

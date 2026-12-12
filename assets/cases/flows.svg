@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#0B0D11"/>
+  <radialGradient id="g5" cx="50%" cy="40%" r="60%">
+    <stop offset="0%" stop-color="#D4A359" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#0B0D11" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="800" height="1000" fill="url(#g5)"/>
+  <text x="80" y="130" fill="#F4F2ED" font-family="Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="3">INTERACTIVE PROTOTYPING</text>
+  <rect x="90" y="210" width="250" height="150" rx="10" fill="#151923" stroke="#F4F2ED" stroke-opacity="0.25"/>
+  <text x="122" y="272" fill="#8E939E" font-family="Arial, sans-serif" font-size="13" font-weight="700">01 // ENTRY</text>
+  <text x="122" y="308" fill="#F4F2ED" font-family="Arial, sans-serif" font-size="24" font-weight="800">User Intent</text>
+  <path d="M340 285H450C490 285 490 420 450 420H350" stroke="#D4A359" stroke-width="3"/>
+  <circle cx="450" cy="285" r="7" fill="#D4A359"/>
+  <rect x="460" y="365" width="250" height="150" rx="10" fill="#151923" stroke="#D4A359" stroke-opacity="0.6"/>
+  <text x="492" y="427" fill="#D4A359" font-family="Arial, sans-serif" font-size="13" font-weight="700">02 // VALIDATE</text>
+  <text x="492" y="463" fill="#F4F2ED" font-family="Arial, sans-serif" font-size="24" font-weight="800">State Branch</text>
+  <path d="M585 515V620H350" stroke="#7DD3FC" stroke-width="3" stroke-dasharray="6 6"/>
+  <rect x="90" y="560" width="260" height="150" rx="10" fill="#151923" stroke="#7DD3FC" stroke-opacity="0.5"/>
+  <text x="122" y="622" fill="#7DD3FC" font-family="Arial, sans-serif" font-size="13" font-weight="700">03 // FEEDBACK</text>
+  <text x="122" y="658" fill="#F4F2ED" font-family="Arial, sans-serif" font-size="24" font-weight="800">Micro-Motion</text>
+  <rect x="90" y="775" width="620" height="120" rx="10" fill="#12151C" stroke="#F4F2ED" stroke-opacity="0.16"/>
+  <text x="124" y="844" fill="#F4F2ED" font-family="Arial, sans-serif" font-size="28" font-weight="800">Figma Flows → Usable Reality</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+  <rect width="900" height="900" fill="#0B0D11"/>
+  <radialGradient id="g2" cx="50%" cy="50%" r="55%">
+    <stop offset="0%" stop-color="#E05D44" stop-opacity="0.22"/>
+    <stop offset="60%" stop-color="#D4A359" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#0B0D11" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="900" height="900" fill="url(#g2)"/>
+  <g stroke="#F4F2ED" stroke-opacity="0.08">
+    <circle cx="450" cy="450" r="370"/>
+    <circle cx="450" cy="450" r="280"/>
+    <circle cx="450" cy="450" r="190"/>
+  </g>
+  <rect x="130" y="210" width="380" height="480" rx="14" fill="#12151C" stroke="#E05D44" stroke-opacity="0.45"/>
+  <rect x="160" y="246" width="150" height="14" rx="4" fill="#E05D44"/>
+  <rect x="160" y="276" width="250" height="10" rx="4" fill="#F4F2ED" fill-opacity="0.5"/>
+  <rect x="160" y="320" width="320" height="110" rx="8" fill="#191D27" stroke="#F4F2ED" stroke-opacity="0.12"/>
+  <rect x="184" y="344" width="120" height="12" rx="4" fill="#F4F2ED" fill-opacity="0.85"/>
+  <rect x="184" y="368" width="220" height="8" rx="4" fill="#8E939E" fill-opacity="0.6"/>
+  <rect x="184" y="390" width="170" height="8" rx="4" fill="#8E939E" fill-opacity="0.45"/>
+  <rect x="160" y="452" width="150" height="205" rx="8" fill="#191D27" stroke="#F4F2ED" stroke-opacity="0.12"/>
+  <rect x="330" y="452" width="150" height="205" rx="8" fill="#191D27" stroke="#E05D44" stroke-opacity="0.4"/>
+  <circle cx="405" cy="520" r="34" fill="#E05D44" fill-opacity="0.18" stroke="#E05D44"/>
+  <rect x="355" y="576" width="100" height="10" rx="4" fill="#F4F2ED" fill-opacity="0.8"/>
+  <rect x="355" y="598" width="76" height="8" rx="4" fill="#8E939E" fill-opacity="0.5"/>
+  <path d="M510 380C560 380 560 320 600 320" stroke="#7DD3FC" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <path d="M510 540C560 540 560 570 600 570" stroke="#E05D44" stroke-width="2.5"/>
+  <rect x="590" y="180" width="190" height="360" rx="22" fill="#12151C" stroke="#F4F2ED" stroke-opacity="0.28" stroke-width="1.5"/>
+  <rect x="655" y="198" width="60" height="6" rx="3" fill="#F4F2ED" fill-opacity="0.35"/>
+  <rect x="614" y="232" width="142" height="84" rx="8" fill="#E05D44" fill-opacity="0.14" stroke="#E05D44" stroke-opacity="0.55"/>
+  <rect x="630" y="252" width="90" height="10" rx="4" fill="#E05D44"/>
+  <rect x="630" y="274" width="110" height="8" rx="4" fill="#F4F2ED" fill-opacity="0.7"/>
+  <rect x="614" y="334" width="142" height="58" rx="6" fill="#191D27"/>
+  <rect x="614" y="408" width="142" height="58" rx="6" fill="#191D27"/>
+  <rect x="614" y="482" width="142" height="34" rx="6" fill="#F4F2ED"/>
+  <text x="642" y="503" fill="#0B0D11" font-family="Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1.2">PROTOTYPE</text>
+  <rect x="590" y="564" width="190" height="126" rx="10" fill="#12151C" stroke="#F4F2ED" stroke-opacity="0.16"/>
+  <text x="612" y="600" fill="#8E939E" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8">SOFTSERVE</text>
+  <text x="612" y="630" fill="#F4F2ED" font-family="Arial, sans-serif" font-size="20" font-weight="800">UI / UX</text>
+  <text x="612" y="656" fill="#E05D44" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">FLOWS &amp; SYSTEMS</text>
+</svg>

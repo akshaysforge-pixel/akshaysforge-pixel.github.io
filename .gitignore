@@ -1,0 +1,5 @@
+# Source video/audio & local cache (excluded from GitHub Pages repo)
+*.mp4
+*.wav
+__pycache__/
+showcase/track.json
