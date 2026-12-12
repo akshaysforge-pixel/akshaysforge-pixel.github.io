@@ -1,4 +1,4 @@
-/* SIGNAL: Akshay S — UI/UX & Visual Designer Portfolio
+/* SIGNAL: Akshay — UI/UX & Visual Designer Portfolio
    Typography & Contrast System: Inter Tight (display), Inter (UI/body),
    Newsreader (editorial serif), with high-contrast scrims over all video stages. */
 :root {
@@ -290,13 +290,14 @@ html.menu-open .hud { opacity: 0; visibility: hidden; pointer-events: none; }
   position: absolute; left: 0; right: 0; top: auto; bottom: clamp(148px, 20vh, 210px);
   display: flex; justify-content: center;
   font-family: var(--display);
-  font-size: clamp(52px, 10.4vw, 168px); line-height: .86; font-weight: 800; letter-spacing: -.04em; text-transform: uppercase;
+  font-size: clamp(56px, 11.8vw, 180px); line-height: .86; font-weight: 800; letter-spacing: -.045em; text-transform: uppercase;
   color: var(--bone); white-space: nowrap;
   text-shadow: 0 6px 36px rgba(8,9,11,.92);
   transform-origin: 50% 0;
 }
 .hn { display: inline-block; flex-shrink: 0; transform: translateY(110%) rotateX(-80deg); opacity: 0; transform-origin: 50% 100%; transition: transform 1.3s cubic-bezier(.2,.9,.1,1), opacity .9s; }
-.hn.sp { width: .24em; }
+.hn--a { margin-left: -0.025em; }
+.hn--y { margin-left: -0.095em; }
 .is-entered .hn { transform: none; opacity: 1; }
 .is-entered .hero-intro { opacity: 1; transform: none; }
 .hero-foot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 58px; display: flex; justify-content: space-between; align-items: flex-end; opacity: 0; transition: opacity 1s 1.4s; }
@@ -446,8 +447,7 @@ html.menu-open .hud { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (max-aspect-ratio: 4/5) {
   .film { --f: 0%; }
   .world--back { z-index: 5; mix-blend-mode: overlay; }
-  .hero-name { top: auto; bottom: clamp(148px, 21vh, 210px); flex-wrap: wrap; font-size: 23vw; line-height: .84; }
-  .hn.sp { width: 100%; height: 0; }
+  .hero-name { top: auto; bottom: clamp(148px, 21vh, 210px); font-size: clamp(48px, 19vw, 140px); line-height: .86; }
   .hero-intro { top: 12vh; max-width: 16em; }
 }
 @media (max-width: 760px) {

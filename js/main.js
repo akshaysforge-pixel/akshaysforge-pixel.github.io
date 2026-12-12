@@ -1,4 +1,4 @@
-/* SIGNAL: scroll engine for the Akshay S UI/UX & Visual Design portfolio.
+/* SIGNAL: scroll engine for the Akshay UI/UX & Visual Design portfolio.
    One requestAnimationFrame loop reads the scroll position and drives
    both films, the 3D type world and every section after it. */
 (() => {
