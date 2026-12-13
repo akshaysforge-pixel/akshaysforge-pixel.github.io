@@ -32,7 +32,7 @@
   const S = {
     W: innerWidth, H: innerHeight, y: 0, vel: 0,
     mx: 0, my: 0, smx: 0, smy: 0, cx: innerWidth / 2, cy: innerHeight / 2,
-    t: 0, entered: true, lastP: 0,
+    t: 0, entered: true, lastP: 0, workCase: 0,
   };
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -335,8 +335,35 @@
   const hudNum = $('.hud-num'), hudName = $('.hud-name'), hudRead = $('.hud-read'), hudBar = $('.hud-bar i');
 
   const screens = $$('.screen').map((el) => ({
-    el, title: $('.screen-title span', el), face: $('.disc-face', el), ring: $('.disc-ring', el), vis: true,
+    el,
+    copy: $('.case-copy', el),
+    title: $('.case-title', el),
+    figure: $('.case-figure', el),
+    ghost: $('.case-ghost', el),
+    stamp: $('.case-stamp svg', el),
+    vis: true,
   }));
+  const workStatus = $('#workStatus');
+
+  // Start in a valid deck state instead of stacking all three articles on top
+  // of each other before the section first enters the viewport.
+  if (!reduce) {
+    screens.forEach((sc, i) => {
+      const active = i === 0;
+      sc.vis = active;
+      sc.el.style.visibility = active ? 'visible' : 'hidden';
+      sc.el.style.pointerEvents = active ? 'auto' : 'none';
+      sc.el.style.zIndex = active ? '2' : '1';
+      sc.el.inert = !active;
+    });
+  }
+
+  function setWorkCase(value) {
+    const next = clamp(Math.round(value), 0, screens.length - 1);
+    if (S.workCase === next) return;
+    S.workCase = next;
+    workStatus.textContent = `Case ${next + 1} of ${screens.length}: ${screens[next].title.textContent.trim()}`;
+  }
   const portalCanvas = $('#portalCanvas');
   const tunnelCam = $('.tunnel-cam');
   const portalLines = $$('.portal-line').map((el) => {
@@ -525,37 +552,51 @@
     hud.classList.add('is-pulse');
   }
 
-  // ---------- work: stacked screens that slide in and recede backwards ----------
+  // ---------- work: left → right case deck ----------
+  // The sequence reads 01 → 02 → 03 from left to right. Each next case
+  // waits just outside the right edge, so advancing through the deck
+  // follows the same left-to-right direction as the index.
   function updateWork() {
     const L = layout.work;
     if (S.y + S.H < L.top || S.y > L.top + L.h) return;
     const w = clamp((S.y - L.top) / (L.h - S.H));
     const n = screens.length;
+    if (reduce) {
+      setWorkCase(norm(w, 0, 0.88) * (n - 1));
+      return;
+    }
     const k = norm(w, 0, 0.88) * (n - 1);
-    S.workCase = Math.round(k);
+    setWorkCase(k);
     screens.forEach((sc, i) => {
       const d = k - i;
-      if (d < -1 || d > 2.4) {
-        if (sc.vis) { sc.el.style.visibility = 'hidden'; sc.vis = false; }
+      if (d < -1.1 || d > 1.1) {
+        if (sc.vis) { sc.el.style.visibility = 'hidden'; sc.el.style.pointerEvents = 'none'; sc.el.inert = true; sc.vis = false; }
         return;
       }
       if (!sc.vis) { sc.el.style.visibility = 'visible'; sc.vis = true; }
-      let ty = 0, tz = 0, rx = 0, rz = 0, dim = 0;
-      const side = i % 2 ? 1 : -1;
-      if (d < 0) {
-        const e = easeOut(d + 1);
-        ty = (1 - e) * 115; rx = (1 - e) * 24; rz = (1 - e) * 7 * side;
-      } else {
-        const r = d;
-        tz = -r * 420; ty = -r * 6; rz = -r * 2.6 * side; rx = r * 5;
-        dim = Math.min(r, 1.4) * 0.6;
-      }
-      sc.el.style.transform = `translate3d(0,${f2(ty)}%,${f1(tz)}px) rotateX(${f2(rx)}deg) rotateZ(${f2(rz)}deg)`;
+      const ad = Math.abs(d);
+      const e = easeInOut(clamp(ad));
+      // Cases read left → right: the next case waits off the right edge,
+      // while passed cases clear to the left.
+      const tx = d > 0 ? -e * 105 : e * 105;
+      const ry = d > 0 ? e * 7 : -e * 7;
+      const scale = lerp(1, 0.94, e);
+      const dim = e * (d > 0 ? 0.6 : 0.48);
+      const focus = 1 - clamp(ad);
+      sc.el.style.transform = `translate3d(${f2(tx)}%,0,0) rotateY(${f1(ry)}deg) scale(${scale.toFixed(3)})`;
+      // Keep the incoming case above the outgoing sheet while they cross.
+      sc.el.style.zIndex = d > 0 ? '1' : '2';
       sc.el.style.setProperty('--dim', f2(dim));
-      const local = clamp((d + 1) / 2.4);
-      sc.title.style.transform = `translate3d(${f2(lerp(4, -42, local))}%,0,0) skewX(${f2(clamp(-S.vel * 0.12, -12, 12))}deg)`;
-      sc.face.style.transform = `rotate(${f1(S.y * 0.09 + i * 50)}deg)`;
-      sc.ring.style.transform = `rotate(${f1(-S.y * 0.05)}deg)`;
+      sc.el.style.setProperty('--focus', f2(focus));
+      sc.el.style.pointerEvents = focus > 0.55 ? 'auto' : 'none';
+      sc.el.inert = focus <= 0.55;
+      // Inner layers trail opposite the travel so the slide keeps its depth.
+      const lag = clamp(ad) * 26;
+      sc.copy.style.transform = `translate3d(${f1(lag)}px,0,0)`;
+      sc.figure.style.transform = `translate3d(${f1(lag * 1.9)}px,0,0)`;
+      sc.ghost.style.transform = `translateY(-50%) translate3d(${f1(lag * 3)}px,0,0)`;
+      sc.title.style.transform = `skewX(${f2(clamp(-S.vel * 0.08, -5, 5))}deg)`;
+      sc.stamp.style.transform = `rotate(${f1(S.y * 0.055 + i * 38)}deg)`;
     });
   }
 
@@ -567,7 +608,7 @@
     const N = words.length;
     const head = m * (N + 5);
     for (let i = 0; i < N; i++) {
-      const o = Math.round(lerp(0.13, 1, clamp((head - i) / 5)) * 50) / 50;
+      const o = Math.round(lerp(0.38, 1, clamp((head - i) / 5)) * 50) / 50;
       if (o !== words[i].o) { words[i].o = o; words[i].el.style.opacity = o; }
     }
   }
@@ -691,16 +732,38 @@
   const menu = $('#menu');
   const menuBtn = $('#menuBtn');
   const menuImg = $('.menu-preview img');
+  const menuLinks = $$('.menu-list a');
+
   function setMenu(open) {
+    if (open === html.classList.contains('menu-open')) return;
     html.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-hidden', String(!open));
+    menu.inert = !open;
     menuBtn.textContent = open ? 'Close' : 'Menu';
-    if (lenis && S.entered) open ? lenis.stop() : lenis.start();
+    if (open) {
+      if (lenis && S.entered) lenis.stop();
+      requestAnimationFrame(() => menuLinks[0]?.focus());
+    } else {
+      if (lenis && S.entered) lenis.start();
+      menuBtn.focus();
+    }
   }
   menuBtn.addEventListener('click', () => setMenu(!html.classList.contains('menu-open')));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && html.classList.contains('menu-open')) setMenu(false); });
-  $$('.menu-list a').forEach((a) => a.addEventListener('pointerenter', () => { menuImg.src = a.dataset.img; }));
+  addEventListener('keydown', (e) => {
+    if (!html.classList.contains('menu-open')) return;
+    if (e.key === 'Escape') { setMenu(false); return; }
+    if (e.key !== 'Tab' || !menuLinks.length) return;
+    const first = menuLinks[0], last = menuLinks[menuLinks.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey && (active === first || !menu.contains(active))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (active === last || !menu.contains(active))) { e.preventDefault(); first.focus(); }
+  });
+  menuLinks.forEach((a) => {
+    const preview = () => { menuImg.src = a.dataset.img; };
+    a.addEventListener('pointerenter', preview);
+    a.addEventListener('focus', preview);
+  });
 
   function targetY(key) {
     if (key === 'top') return 0;

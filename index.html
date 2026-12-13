@@ -12,8 +12,27 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090B'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23D4A359' font-family='Arial,sans-serif' font-size='28' font-weight='900'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/fall/000.webp">
 <link rel="stylesheet" href="css/style.css">
+<noscript>
+  <style>
+    /* Without JavaScript the deck becomes a readable stack of cases. */
+    .work { height: auto; }
+    .work-stage {
+      position: relative; top: auto; height: auto; overflow: visible; perspective: none;
+      display: grid; gap: clamp(20px, 4vh, 40px); padding: 14vh 0 8vh; background: none;
+    }
+    .screen {
+      position: relative; inset: auto; margin: 0 4vw; min-height: min(82vh, 880px);
+      --dim: 0; --focus: 1;
+    }
+    .screen::after { display: none; }
+    /* The fixed chapter readout is driven by JavaScript; don't show stale labels. */
+    .hud { display: none; }
+  </style>
+</noscript>
 </head>
 <body>
+
+<a class="skip-link" href="#work">Skip to selected work</a>
 
 <!-- ============ CHROME ============ -->
 <header class="nav">
@@ -25,7 +44,7 @@
   </div>
 </header>
 
-<nav class="menu" id="menu" aria-hidden="true">
+<nav class="menu" id="menu" aria-hidden="true" aria-label="Main menu" inert>
   <ol class="menu-list">
     <li><a href="#top" data-jump="story:0" data-img="assets/fall/060.webp"><span>The brief</span></a></li>
     <li><a href="#top" data-jump="story:.53" data-img="assets/fall/210.webp"><span>The noise</span></a></li>
@@ -98,59 +117,164 @@
 
   <!-- ============ SELECTED WORK ============ -->
   <section class="work" id="work" aria-label="Selected work">
+    <h2 class="sr-only">Selected work</h2>
+    <p class="sr-only" role="status" id="workStatus">Case 1 of 3: Relay</p>
     <div class="work-stage">
-      <article class="screen" style="--c:var(--accent)">
-        <header class="screen-bar"><span>Product Design Case Study</span><span>Relay — Delivery Exception Workspace</span><span>Case 1 of 3</span></header>
-        <div class="screen-title" aria-hidden="true"><span>Relay&nbsp; Relay&nbsp; Relay&nbsp; Relay&nbsp;</span></div>
-        <div class="disc">
-          <svg class="disc-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring0" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#ring0" textLength="548" lengthAdjust="spacing">Relay — delivery exception workspace, 2026 — NDR triage, reattempt &amp; RTO —</textPath></text></svg>
-          <div class="disc-face"><img src="assets/cases/relay.png" alt="Relay delivery exception workspace overview screen in Figma"></div>
+      <article class="screen" style="--c:var(--accent);--i:1" aria-label="Case study 01 — Relay">
+        <header class="screen-bar">
+          <span class="case-step"><b>01</b><i aria-hidden="true"></i><span>03</span></span>
+          <span class="case-bar-mid">Selected work — Product design</span>
+          <span class="case-bar-end"><span>2026</span><i aria-hidden="true"></i><span>Case study</span></span>
+        </header>
+        <div class="screen-body">
+          <div class="case-copy">
+            <p class="case-kicker"><span class="case-kicker-line" aria-hidden="true"></span>Operations software<span class="case-kicker-sep" aria-hidden="true">/</span>B2B SaaS</p>
+            <h3 class="case-title">Relay</h3>
+            <p class="case-subtitle">Delivery Exception Workspace</p>
+            <p class="case-thesis">Clarity at the moment an exception breaks the flow.</p>
+            <p class="case-desc">A desktop-first operations workspace for Indian D2C commerce teams to triage undelivered shipments, validate reattempts, and preserve auditable case history.</p>
+            <dl class="case-facts">
+              <div><dt>Role</dt><dd>Product design, IA, flows &amp; prototype</dd></div>
+              <div><dt>Type</dt><dd>Self-initiated case study</dd></div>
+              <div><dt>Focus</dt><dd>NDR triage &amp; reattempts</dd></div>
+            </dl>
+            <ul class="case-tags" aria-label="Project focus areas">
+              <li>Information architecture</li>
+              <li>User flows</li>
+              <li>High-fidelity UI</li>
+              <li>Prototype</li>
+            </ul>
+            <a class="case-link magnet" href="https://www.figma.com/design/XyoVaRJwBD4p9gXuAGcDbx/Relay-%E2%80%94-Delivery-Exception-Workspace-%7C-Product-Design-Case-Study--Copy-?node-id=0-1&t=LsCa3ItXIvOUOX6E-1" target="_blank" rel="noopener noreferrer">
+              <span class="case-link-icon" aria-hidden="true">↗</span>
+              <span class="case-link-txt"><b>View <span class="sr-only">Relay </span>case study</b> <small>Figma case study · 2026</small> <span class="sr-only">Opens in a new tab</span></span>
+            </a>
+          </div>
+          <figure class="case-visual">
+            <span class="case-ghost" aria-hidden="true">01</span>
+            <div class="case-figure">
+              <div class="case-window">
+                <div class="case-chrome">
+                  <span class="case-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="case-url">Relay — Exception queue</span>
+                  <span class="case-surface">Desktop</span>
+                </div>
+                <div class="case-shot"><img src="assets/cases/relay.png" alt="Relay delivery exception workspace overview screen in Figma" width="720" height="500"></div>
+              </div>
+              <figcaption class="case-caption"><span>NDR exception queue</span></figcaption>
+            </div>
+            <div class="case-stamp" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><defs><path id="stamp0" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#stamp0" textLength="286" lengthAdjust="spacing">Relay — Product design — 2026 — Case study —</textPath></text></svg>
+              <span class="case-stamp-core">↗</span>
+            </div>
+          </figure>
         </div>
-        <div class="screen-meta">
-          <h3>Relay</h3>
-          <p>A desktop-first operations workspace for Indian D2C commerce teams to triage undelivered shipments, validate reattempts, and preserve auditable case history.</p>
-          <dl><dt>Role</dt><dd>Product design, IA, flows &amp; prototype</dd><dt>Type</dt><dd>Self-initiated case study</dd></dl>
-        </div>
-        <a class="screen-cta magnet" href="https://www.figma.com/design/XyoVaRJwBD4p9gXuAGcDbx/Relay-%E2%80%94-Delivery-Exception-Workspace-%7C-Product-Design-Case-Study--Copy-?node-id=0-1&t=LsCa3ItXIvOUOX6E-1" target="_blank" rel="noopener noreferrer">View project ↗</a>
-        <span class="screen-mark" aria-hidden="true">UX // 01</span>
       </article>
 
-      <article class="screen" style="--c:var(--cool)">
-        <header class="screen-bar"><span>Product Design Case Study</span><span>Off Hours — Local Experiences Marketplace</span><span>Case 2 of 3</span></header>
-        <div class="screen-title" aria-hidden="true"><span>Off Hours&nbsp; Off Hours&nbsp; Off Hours&nbsp;</span></div>
-        <div class="disc">
-          <svg class="disc-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring1" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#ring1" textLength="548" lengthAdjust="spacing">Off Hours — local experiences marketplace, 2026 — discovery, booking &amp; host workspace —</textPath></text></svg>
-          <div class="disc-face"><img src="assets/cases/offhours.png" alt="Off Hours host workspace overview screen in Figma"></div>
+      <article class="screen" style="--c:var(--cool);--i:2" aria-label="Case study 02 — Off Hours">
+        <header class="screen-bar">
+          <span class="case-step"><b>02</b><i aria-hidden="true"></i><span>03</span></span>
+          <span class="case-bar-mid">Selected work — Product design</span>
+          <span class="case-bar-end"><span>2026</span><i aria-hidden="true"></i><span>Case study</span></span>
+        </header>
+        <div class="screen-body">
+          <div class="case-copy">
+            <p class="case-kicker"><span class="case-kicker-line" aria-hidden="true"></span>Marketplace platform<span class="case-kicker-sep" aria-hidden="true">/</span>Host tools</p>
+            <h3 class="case-title">Off Hours</h3>
+            <p class="case-subtitle">Local Experiences Marketplace</p>
+            <p class="case-thesis">Discovery that feels local, hosting without the admin noise.</p>
+            <p class="case-desc">A local experiences marketplace and host operations workspace connecting independent makers with small-group weekend sessions, readiness checks, and scheduling.</p>
+            <dl class="case-facts">
+              <div><dt>Role</dt><dd>End-to-end UI/UX, flows &amp; host tools</dd></div>
+              <div><dt>Type</dt><dd>Product design case study</dd></div>
+              <div><dt>Focus</dt><dd>Discovery, booking &amp; scheduling</dd></div>
+            </dl>
+            <ul class="case-tags" aria-label="Project focus areas">
+              <li>Marketplace</li>
+              <li>Booking flow</li>
+              <li>Host workspace</li>
+              <li>Scheduling</li>
+            </ul>
+            <a class="case-link magnet" href="https://www.figma.com/design/mmF4rvEIBvznvrH4npyf3H/Offhours-%E2%80%94-Local-Experiences-Marketplace-%7C-Product-Design-Case-Study--Copy-?node-id=0-1&t=LsCa3ItXIvOUOX6E-1" target="_blank" rel="noopener noreferrer">
+              <span class="case-link-icon" aria-hidden="true">↗</span>
+              <span class="case-link-txt"><b>View <span class="sr-only">Off Hours </span>case study</b> <small>Figma case study · 2026</small> <span class="sr-only">Opens in a new tab</span></span>
+            </a>
+          </div>
+          <figure class="case-visual">
+            <span class="case-ghost" aria-hidden="true">02</span>
+            <div class="case-figure">
+              <div class="case-window">
+                <div class="case-chrome">
+                  <span class="case-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="case-url">Off Hours — Host workspace</span>
+                  <span class="case-surface">Desktop</span>
+                </div>
+                <div class="case-shot"><img src="assets/cases/offhours.png" alt="Off Hours host workspace overview screen in Figma" width="720" height="500"></div>
+              </div>
+              <figcaption class="case-caption"><span>Host readiness &amp; scheduling</span></figcaption>
+            </div>
+            <div class="case-stamp" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><defs><path id="stamp1" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#stamp1" textLength="286" lengthAdjust="spacing">Off Hours — Product design — 2026 — Case study —</textPath></text></svg>
+              <span class="case-stamp-core">↗</span>
+            </div>
+          </figure>
         </div>
-        <div class="screen-meta">
-          <h3>Off Hours</h3>
-          <p>A local experiences marketplace and host operations workspace connecting independent makers with small-group weekend sessions, readiness checks, and scheduling.</p>
-          <dl><dt>Role</dt><dd>End-to-end UI/UX, flows &amp; host tools</dd><dt>Type</dt><dd>Product design case study</dd></dl>
-        </div>
-        <a class="screen-cta magnet" href="https://www.figma.com/design/mmF4rvEIBvznvrH4npyf3H/Offhours-%E2%80%94-Local-Experiences-Marketplace-%7C-Product-Design-Case-Study--Copy-?node-id=0-1&t=LsCa3ItXIvOUOX6E-1" target="_blank" rel="noopener noreferrer">View project ↗</a>
-        <span class="screen-mark" aria-hidden="true">UX // 02</span>
       </article>
 
-      <article class="screen" style="--c:var(--signal)">
-        <header class="screen-bar"><span>Product Design Case Study</span><span>Wattwise — Building Energy Intelligence</span><span>Case 3 of 3</span></header>
-        <div class="screen-title" aria-hidden="true"><span>Wattwise&nbsp; Wattwise&nbsp; Wattwise&nbsp;</span></div>
-        <div class="disc">
-          <svg class="disc-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring2" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#ring2" textLength="548" lengthAdjust="spacing">Wattwise — building energy intelligence, 2026 — explainable telemetry &amp; anomaly review —</textPath></text></svg>
-          <div class="disc-face"><img src="assets/cases/wattwise-overview.png" alt="Wattwise site operational overview screen in Figma"></div>
+      <article class="screen" style="--c:var(--signal);--i:3" aria-label="Case study 03 — Wattwise">
+        <header class="screen-bar">
+          <span class="case-step"><b>03</b><i aria-hidden="true"></i><span>03</span></span>
+          <span class="case-bar-mid">Selected work — Product design</span>
+          <span class="case-bar-end"><span>2026</span><i aria-hidden="true"></i><span>Case study</span></span>
+        </header>
+        <div class="screen-body">
+          <div class="case-copy">
+            <p class="case-kicker"><span class="case-kicker-line" aria-hidden="true"></span>Energy intelligence<span class="case-kicker-sep" aria-hidden="true">/</span>Facility software</p>
+            <h3 class="case-title">Wattwise</h3>
+            <p class="case-subtitle">Building Energy Intelligence</p>
+            <p class="case-thesis">Telemetry that explains itself before it asks for action.</p>
+            <p class="case-desc">Explainable building energy telemetry and human-led anomaly review for multi-block residential facility teams—spanning 19 desktop and tablet screens.</p>
+            <dl class="case-facts">
+              <div><dt>Role</dt><dd>Product UI/UX, design system &amp; flows</dd></div>
+              <div><dt>Scope</dt><dd>19 screens · Desktop &amp; tablet</dd></div>
+              <div><dt>Focus</dt><dd>Telemetry &amp; anomaly review</dd></div>
+            </dl>
+            <ul class="case-tags" aria-label="Project focus areas">
+              <li>Design system</li>
+              <li>Data visualisation</li>
+              <li>Anomaly review</li>
+              <li>Responsive UI</li>
+            </ul>
+            <a class="case-link magnet" href="https://www.figma.com/design/IPS6IFPz4kgFrkdFbVovyT?node-id=0-1" target="_blank" rel="noopener noreferrer">
+              <span class="case-link-icon" aria-hidden="true">↗</span>
+              <span class="case-link-txt"><b>View <span class="sr-only">Wattwise </span>case study</b> <small>Figma case study · 2026</small> <span class="sr-only">Opens in a new tab</span></span>
+            </a>
+          </div>
+          <figure class="case-visual">
+            <span class="case-ghost" aria-hidden="true">03</span>
+            <div class="case-figure">
+              <div class="case-window">
+                <div class="case-chrome">
+                  <span class="case-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="case-url">Wattwise — Site overview</span>
+                  <span class="case-surface">Desktop</span>
+                </div>
+                <div class="case-shot"><img src="assets/cases/wattwise-overview.png" alt="Wattwise site operational overview screen in Figma" width="720" height="500"></div>
+              </div>
+              <figcaption class="case-caption"><span>Site operational overview</span></figcaption>
+            </div>
+            <div class="case-stamp" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><defs><path id="stamp2" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#stamp2" textLength="286" lengthAdjust="spacing">Wattwise — Product design — 2026 — Case study —</textPath></text></svg>
+              <span class="case-stamp-core">↗</span>
+            </div>
+          </figure>
         </div>
-        <div class="screen-meta">
-          <h3>Wattwise</h3>
-          <p>Explainable building energy telemetry and human-led anomaly review for multi-block residential facility teams—spanning 19 desktop and tablet screens.</p>
-          <dl><dt>Role</dt><dd>Product UI/UX, design system &amp; flows</dd><dt>Scope</dt><dd>19 screens · Desktop &amp; tablet</dd></dl>
-        </div>
-        <a class="screen-cta magnet" href="https://www.figma.com/design/IPS6IFPz4kgFrkdFbVovyT?node-id=0-1" target="_blank" rel="noopener noreferrer">View project ↗</a>
-        <span class="screen-mark" aria-hidden="true">UX // 03</span>
       </article>
     </div>
   </section>
 
   <!-- ============ ABOUT ============ -->
   <section class="about" id="about" aria-label="Approach">
+    <h2 class="sr-only">Approach</h2>
     <p class="manifesto" id="manifesto">Good interface design removes friction before the user ever notices it — turning complex workflows, edge cases, and visual hierarchy into products that read clearly at a glance.</p>
     <div class="about-cols">
       <p>BCA in Multimedia &amp; Interactive Technologies — grounded in user flows, wireframing, Figma prototyping, and design systems.</p>
@@ -159,7 +283,7 @@
 
   <div class="marquee" aria-label="Tools and disciplines">
     <div class="marquee-row" data-dir="-1"><div class="marquee-track"><span>Figma</span><span class="o">Design Systems</span><span>User Flows</span><span class="o">Prototyping</span><span>Information Architecture</span><span class="o">Usability</span></div></div>
-    <div class="marquee-row" data-dir="1"><div class="marquee-track"><span class="o">SoftServe Global</span><span>Wireframing</span><span class="o">Interaction Design</span><span>Behance</span><span class="o">Responsive UI</span><span>Accessibility</span></div></div>
+    <div class="marquee-row" data-dir="1"><div class="marquee-track"><span class="o">User Research</span><span>Wireframing</span><span class="o">Interaction Design</span><span>Behance</span><span class="o">Responsive UI</span><span>Accessibility</span></div></div>
   </div>
 
   <!-- ============ PORTAL ============ -->
@@ -174,7 +298,7 @@
       <div class="portal-cta">
         <h2>Product clarity, interaction craft, and visual systems.</h2>
         <div class="portal-actions">
-          <a class="btn btn--solid magnet" href="https://www.behance.net/akshays72" target="_blank" rel="noopener noreferrer">View Behance Profile ↗</a>
+          <a class="btn btn--solid magnet" href="https://www.behance.net/akshays72" target="_blank" rel="noopener noreferrer">View Behance Profile ↗<span class="sr-only">Opens in a new tab</span></a>
           <button class="btn magnet" data-jump="work">Selected Work</button>
           <button class="btn magnet" data-jump="contact">Contact Details</button>
         </div>
@@ -184,11 +308,12 @@
 
   <!-- ============ CONTACT ============ -->
   <footer class="contact" id="contact">
+    <h2 class="sr-only">Contact</h2>
     <p class="contact-kicker">Akshay · UI/UX &amp; Visual Designer</p>
     <a class="contact-mail magnet" href="mailto:akshay.s.forge@gmail.com">akshay.s.forge@gmail.com</a>
     <div class="contact-grid">
       <ul class="contact-social">
-        <li><a href="https://www.behance.net/akshays72" target="_blank" rel="noopener noreferrer">Behance</a></li>
+        <li><a href="https://www.behance.net/akshays72" target="_blank" rel="noopener noreferrer">Behance<span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="tel:+919916570430">+91 9916570430</a></li>
       </ul>
       <p class="contact-time">UI/UX &amp; Visual Design<br>India</p>
