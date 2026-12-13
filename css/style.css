@@ -654,61 +654,193 @@ html.menu-open .hud { opacity: 0; visibility: hidden; pointer-events: none; }
   .case-stamp { width: 84px; }
 }
 
-/* Compact case cards: one-column editorial layout */
+/* Phones: the deck becomes a native vertical stack. Each case is a complete
+   editorial card that scrolls with the page, so nothing is clipped by a fixed
+   stage and the full copy, facts, and tags stay readable on small screens. */
 @media (max-width: 640px) {
-  .screen { inset: 7vh 3.5vw 7vh; border-radius: 12px; }
+  .work { height: auto; }
+  .work-stage {
+    position: relative; top: auto; height: auto; overflow: visible;
+    perspective: none;
+    display: grid; gap: clamp(18px, 4.2vw, 26px);
+    padding: calc(84px + env(safe-area-inset-top, 0px)) 0
+             calc(92px + env(safe-area-inset-bottom, 0px));
+    background: none;
+  }
+  .screen {
+    position: relative; inset: auto; margin: 0 3.5vw; min-height: 0;
+    border-radius: 14px;
+    --dim: 0; --focus: 1;
+    transform: none !important;
+  }
+  .screen::after { display: none; }
   .screen-bar { grid-template-columns: 1fr auto; min-height: 46px; padding: 0 16px; font-size: 9px; }
   .case-bar-mid { display: none; }
   .screen-body {
-    grid-template-columns: 1fr; grid-template-rows: minmax(0, 43%) minmax(0, 57%);
-    gap: 14px; padding: 16px; align-items: stretch;
+    grid-template-columns: 1fr; grid-template-rows: auto auto;
+    gap: clamp(16px, 4vw, 22px); padding: 14px;
+    align-items: stretch; overflow: visible;
   }
   .case-copy {
-    order: 2; min-height: 0; justify-content: center;
-    padding-right: 0; border-right: 0; overflow: hidden;
+    order: 2; min-height: 0; justify-content: flex-start;
+    padding-right: 0; border-right: 0; overflow: visible;
   }
-  .case-visual { order: 1; height: 100%; min-height: 0; align-self: stretch; }
-  .case-figure { height: 100%; display: flex; flex-direction: column; }
-  .case-window { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .case-chrome { height: 28px; padding: 0 10px; font-size: 8px; gap: 8px; }
-  .case-shot { flex: 1; min-height: 0; aspect-ratio: auto; }
+  .case-visual { order: 1; height: auto; min-height: 0; align-self: start; display: block; }
+  .case-figure { height: auto; display: block; }
+  .case-window { display: block; }
+  .case-chrome { height: 30px; padding: 0 10px; font-size: 8px; gap: 8px; white-space: nowrap; }
+  .case-url { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .case-surface { flex: 0 0 auto; }
+  .case-shot { aspect-ratio: 720 / 500; }
   .case-shot img { object-position: center top; }
-  .case-caption { margin-top: 6px; font-size: 8px; }
-  .case-ghost { top: 50%; right: -2%; font-size: clamp(140px, 34vw, 260px); }
-  .case-stamp { width: clamp(64px, 17vw, 84px); right: -2px; bottom: -8px; }
+  .case-caption { margin-top: 8px; font-size: 8px; }
+  .case-ghost { top: 44%; right: 0; font-size: clamp(150px, 38vw, 250px); }
+  .case-stamp { width: clamp(66px, 17vw, 82px); right: 6px; bottom: 26px; }
   .case-stamp text { font-size: 9.4px; letter-spacing: .1em; }
   .case-stamp-core { width: 22px; height: 22px; font-size: 11px; }
-  .case-kicker { margin-bottom: 8px; font-size: 8.5px; gap: 7px; }
-  .case-title { font-size: clamp(34px, 9vw, 54px); margin-bottom: 4px; }
-  .case-subtitle { font-size: clamp(15px, 4vw, 19px); margin-bottom: 8px; }
-  .case-thesis { display: none; }
-  .case-desc {
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-    max-width: none; font-size: 12px; line-height: 1.5; margin-bottom: 10px;
+  .case-kicker { margin-bottom: 10px; font-size: 9px; gap: 7px; }
+  .case-title { font-size: clamp(38px, 10.5vw, 54px); margin-bottom: 4px; }
+  .case-subtitle { font-size: clamp(16px, 4.6vw, 20px); margin-bottom: 12px; }
+  .case-thesis {
+    display: block; max-width: none; padding-left: 12px;
+    font-size: 16px; line-height: 1.45; margin-bottom: 14px;
   }
-  .case-facts { grid-template-columns: 1fr 1fr; column-gap: 16px; margin-bottom: 10px; }
-  .case-facts > div { grid-template-columns: 1fr; gap: 2px; padding: 5px 0; border-bottom: 0; }
-  .case-facts > div:nth-child(3) { display: none; }
-  .case-tags { gap: 5px; margin-bottom: 10px; }
+  .case-desc {
+    display: block; -webkit-line-clamp: unset; overflow: visible;
+    max-width: none; font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;
+    color: #d4d1ca;
+  }
+  .case-facts { grid-template-columns: 1fr; margin-bottom: 16px; }
+  .case-facts > div {
+    grid-template-columns: 76px minmax(0, 1fr); gap: 12px;
+    align-items: baseline; padding: 8px 0;
+    border-bottom: 1px solid rgba(244,242,237,.08);
+  }
+  .case-facts > div:nth-child(3) { display: grid; }
+  .case-facts dt { font-size: 9px; }
+  .case-facts dd { font-size: 12px; }
+  .case-tags { gap: 6px; margin-bottom: 18px; }
+  .case-tags li { padding: 6px 9px; font-size: 9px; }
+  .case-tags li:nth-child(n+4) { display: block; }
+  .case-link { margin-top: 2px; }
+  .case-link-icon { width: 38px; height: 38px; font-size: 15px; }
+  .case-link-txt b { font-size: 10.5px; }
+  .case-link-txt small { font-size: 9px; }
+
+  /* Mobile browser chrome and notches: keep the fixed UI and full-screen
+     stages inside the visible viewport instead of under the address bar. */
+  .nav {
+    padding-top: calc(18px + env(safe-area-inset-top, 0px));
+    background: linear-gradient(to bottom, rgba(8,9,11,.98) 0%, rgba(8,9,11,.92) 52%, rgba(8,9,11,.55) 76%, transparent 100%);
+  }
+  .nav-right { gap: 20px; }
+  .nav-menu::before, .nav-right a::before { inset: -16px -8px; }
+  .nav.is-solid { background: rgba(8,9,11,.98); }
+  .hud {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to top, rgba(8,9,11,.99) 0%, rgba(8,9,11,.94) 56%, rgba(8,9,11,.7) 84%, transparent 100%);
+  }
+  .hud-chapter, .hud-read { white-space: nowrap; }
+  .menu {
+    padding-top: calc(96px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+  .menu-list a { padding: 6px 0; }
+  .stage { height: 100svh; }
+  .portal-stage { height: 100svh; }
+  .contact {
+    min-height: 100svh;
+    padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  }
+  .contact-mail { font-size: clamp(22px, 7vw, 34px); }
+  .hero-foot { bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+  .hero-skip { position: relative; }
+  .hero-skip::before { content: ""; position: absolute; inset: -12px -10px; }
+}
+
+/* Landscape phones: cards scroll too, but use the wide frame for a two-column
+   case layout so the copy never has to fit inside a 390px-tall deck stage. */
+@media (max-width: 950px) and (max-height: 450px) and (orientation: landscape) {
+  .nav { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  .nav-mark { display: none; }
+  .nav-menu::before, .nav-right a::before { inset: -16px -8px; }
+  .nav.is-solid { background: rgba(8,9,11,.98); }
+  .hud {
+    background: linear-gradient(to top, rgba(8,9,11,.99) 0%, rgba(8,9,11,.94) 56%, rgba(8,9,11,.7) 84%, transparent 100%);
+  }
+  .work { height: auto; }
+  .work-stage {
+    position: relative; top: auto; height: auto; overflow: visible;
+    perspective: none; display: grid; gap: 16px;
+    padding: 64px 0 72px;
+    background: none;
+  }
+  .screen {
+    position: relative; inset: auto; margin: 0 3vw; min-height: 0;
+    border-radius: 12px;
+    --dim: 0; --focus: 1;
+    transform: none !important;
+  }
+  .screen::after { display: none; }
+  .screen-bar { min-height: 42px; padding: 0 16px; font-size: 9px; }
+  .screen-body {
+    grid-template-columns: minmax(0, 46%) minmax(0, 54%);
+    grid-template-rows: auto; gap: 18px; padding: 14px 18px;
+    align-items: start; overflow: visible;
+  }
+  .case-copy {
+    order: 1; min-height: 0; justify-content: flex-start;
+    padding-right: 16px; border-right: 1px solid rgba(244,242,237,.1);
+    overflow: visible;
+  }
+  .case-visual {
+    order: 2; width: auto; max-width: none; height: auto; min-height: 0;
+    align-self: center; justify-self: stretch; display: block;
+  }
+  .case-figure, .case-window { display: block; height: auto; }
+  .case-chrome { height: 28px; padding: 0 10px; font-size: 8px; gap: 8px; white-space: nowrap; }
+  .case-url { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .case-surface { flex: 0 0 auto; }
+  .case-shot { aspect-ratio: 720 / 500; }
+  .case-caption { margin-top: 6px; font-size: 8px; }
+  .case-ghost { top: 48%; right: 0; font-size: clamp(150px, 24vw, 240px); }
+  .case-stamp { width: 64px; right: 4px; bottom: 22px; }
+  .case-stamp text { font-size: 9.4px; letter-spacing: .1em; }
+  .case-stamp-core { width: 20px; height: 20px; font-size: 10px; }
+  .case-kicker { margin-bottom: 8px; font-size: 8.5px; gap: 7px; }
+  .case-title { font-size: clamp(32px, 4.6vw, 46px); margin-bottom: 4px; }
+  .case-subtitle { font-size: 16px; margin-bottom: 8px; }
+  .case-thesis {
+    display: block; max-width: none; padding-left: 10px;
+    font-size: 14px; line-height: 1.35; margin-bottom: 10px;
+  }
+  .case-desc {
+    display: block; -webkit-line-clamp: unset; overflow: visible;
+    max-width: none; font-size: 12px; line-height: 1.5; margin-bottom: 12px;
+  }
+  .case-facts { grid-template-columns: 1fr; margin-bottom: 10px; }
+  .case-facts > div {
+    grid-template-columns: 64px minmax(0, 1fr); gap: 10px;
+    align-items: baseline; padding: 5px 0;
+    border-bottom: 1px solid rgba(244,242,237,.08);
+  }
+  .case-facts > div:nth-child(3) { display: grid; }
+  .case-facts dt { font-size: 8px; }
+  .case-facts dd { font-size: 11px; }
+  .case-tags { display: flex; gap: 5px; margin-bottom: 12px; }
   .case-tags li { padding: 5px 8px; font-size: 8px; }
-  .case-tags li:nth-child(n+4) { display: none; }
-  .case-link { margin-top: 0; }
+  .case-tags li:nth-child(n+4) { display: block; }
   .case-link-icon { width: 34px; height: 34px; font-size: 14px; }
   .case-link-txt b { font-size: 10px; }
   .case-link-txt small { font-size: 8.5px; }
 }
 
-/* Short portrait screens: preserve the essentials, keep the card breathable */
-@media (max-width: 640px) and (max-height: 700px) {
-  .screen-body { grid-template-rows: minmax(0, 39%) minmax(0, 61%); }
-  .case-desc {
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    font-size: 11.5px; line-height: 1.45; margin-bottom: 8px;
-  }
-  .case-tags { display: none; }
-  .case-facts { margin-bottom: 8px; }
-  .case-stamp { width: 60px; }
-  .case-stamp-core { width: 20px; height: 20px; font-size: 10px; }
+/* Very narrow phones: give the case URL and the fixed HUD the room they need. */
+@media (max-width: 360px) {
+  .case-surface { display: none; }
+  .screen-bar { padding: 0 14px; }
+  .hud { font-size: 10px; letter-spacing: .06em; gap: 14px; }
+  .hud-chapter { gap: 8px; }
 }
 
 @media (min-width: 761px) and (max-width: 900px) {
@@ -749,6 +881,16 @@ html.menu-open .hud { opacity: 0; visibility: hidden; pointer-events: none; }
     --dim: 0; --focus: 1;
   }
   .screen::after { display: none; }
+}
+
+/* Keep the phone stack width consistent with the normal mobile layout, and
+   restore the safe-area/wide touch spacing that the tablet block above resets. */
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .screen { margin: 0 3.5vw; min-height: 0; }
+}
+@media (max-width: 640px) {
+  .nav-right { gap: 20px; }
+  .hero-foot { bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

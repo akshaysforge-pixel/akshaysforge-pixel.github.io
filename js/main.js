@@ -28,6 +28,8 @@
   const html = document.documentElement;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Phones get a native vertical case stack instead of the scroll-driven deck.
+  const stackedWork = matchMedia('(max-width: 640px), (max-width: 950px) and (max-height: 450px) and (orientation: landscape)');
 
   const S = {
     W: innerWidth, H: innerHeight, y: 0, vel: 0,
@@ -345,18 +347,39 @@
   }));
   const workStatus = $('#workStatus');
 
-  // Start in a valid deck state instead of stacking all three articles on top
-  // of each other before the section first enters the viewport.
-  if (!reduce) {
-    screens.forEach((sc, i) => {
-      const active = i === 0;
-      sc.vis = active;
-      sc.el.style.visibility = active ? 'visible' : 'hidden';
-      sc.el.style.pointerEvents = active ? 'auto' : 'none';
-      sc.el.style.zIndex = active ? '2' : '1';
-      sc.el.inert = !active;
-    });
+  function resetScreen(sc) {
+    sc.vis = true;
+    sc.el.style.visibility = '';
+    sc.el.style.pointerEvents = '';
+    sc.el.style.zIndex = '';
+    sc.el.style.transform = '';
+    sc.el.style.removeProperty('--dim');
+    sc.el.style.removeProperty('--focus');
+    sc.el.inert = false;
+    sc.copy.style.transform = '';
+    sc.figure.style.transform = '';
+    sc.ghost.style.transform = '';
+    sc.title.style.transform = '';
+    sc.stamp.style.transform = '';
   }
+
+  // Start in a valid state before the work section first enters the viewport.
+  // Phones and reduced motion show every case in the stacked layout; the deck
+  // only hides the waiting cases on desktop and tablet.
+  function resetWorkLayout() {
+    screens.forEach(resetScreen);
+    if (!reduce && !stackedWork.matches) {
+      screens.forEach((sc, i) => {
+        const active = i === 0;
+        sc.vis = active;
+        sc.el.style.visibility = active ? 'visible' : 'hidden';
+        sc.el.style.pointerEvents = active ? 'auto' : 'none';
+        sc.el.style.zIndex = active ? '2' : '1';
+        sc.el.inert = !active;
+      });
+    }
+  }
+  resetWorkLayout();
 
   function setWorkCase(value) {
     const next = clamp(Math.round(value), 0, screens.length - 1);
@@ -556,8 +579,28 @@
   // The sequence reads 01 → 02 → 03 from left to right. Each next case
   // waits just outside the right edge, so advancing through the deck
   // follows the same left-to-right direction as the index.
+  function updateStackedWork() {
+    // Phones scroll the cards vertically. Follow the case nearest the middle
+    // of the viewport so the fixed HUD keeps a truthful reading.
+    const mid = S.H * 0.5;
+    let best = 0;
+    let bestDist = Infinity;
+    screens.forEach((sc, i) => {
+      const r = sc.el.getBoundingClientRect();
+      const center = r.top + Math.min(r.height, S.H) * 0.5;
+      const dist = Math.abs(center - mid);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    });
+    setWorkCase(best);
+  }
+
   function updateWork() {
     const L = layout.work;
+    if (!L) return;
+    if (stackedWork.matches) {
+      if (S.y + S.H >= L.top && S.y <= L.top + L.h) updateStackedWork();
+      return;
+    }
     if (S.y + S.H < L.top || S.y > L.top + L.h) return;
     const w = clamp((S.y - L.top) / (L.h - S.H));
     const n = screens.length;
@@ -729,6 +772,7 @@
   window.freefall = { lenis, jump: (key) => jump(key), step: () => step(performance.now()) };
 
   // ---------- navigation ----------
+  const nav = $('.nav');
   const menu = $('#menu');
   const menuBtn = $('#menuBtn');
   const menuImg = $('.menu-preview img');
@@ -774,6 +818,11 @@
     if (key.startsWith('case:')) {
       const L = layout.work;
       const i = +key.slice(5);
+      if (stackedWork.matches || reduce) {
+        // Stacked cards have no deck progress; land the case just below the nav.
+        const r = screens[i].el.getBoundingClientRect();
+        return scrollY + r.top - 72;
+      }
       return L.top + (i / (screens.length - 1)) * 0.88 * (L.h - S.H);
     }
     if (key === 'contact') return document.documentElement.scrollHeight - S.H;
@@ -808,6 +857,9 @@
   addEventListener('resize', () => { clearTimeout(measure.t); measure.t = setTimeout(measure, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   addEventListener('load', measure);
+  const onWorkMode = () => { resetWorkLayout(); measure(); };
+  if (stackedWork.addEventListener) stackedWork.addEventListener('change', onWorkMode);
+  else if (stackedWork.addListener) stackedWork.addListener(onWorkMode);
 
   let last = performance.now();
   function loop(now) {
@@ -822,6 +874,9 @@
     S.vel = lerp(S.vel, y - S.y, 0.3);
     S.y = y;
     S.t = now / 1000;
+    // On phones the fixed header becomes a solid scrim once content can pass
+    // underneath it; the hero itself keeps the lighter gradient.
+    nav.classList.toggle('is-solid', S.y > 32);
     if (!fine) { S.mx = Math.sin(S.t * 0.4) * 0.35; S.my = Math.cos(S.t * 0.3) * 0.25; }
     S.smx = lerp(S.smx, S.mx, 0.06);
     S.smy = lerp(S.smy, S.my, 0.06);
