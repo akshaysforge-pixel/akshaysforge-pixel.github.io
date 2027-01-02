@@ -1,4 +1,9 @@
-:HL["/_next/static/chunks/0r9gcmpfb3yln.css","style"]
+:HL["/_next/static/chunks/3x5o9eyllntju.css","style"]
+:HL["/fonts/bricolage-grotesque-normal.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+:HL["/fonts/dm-sans-normal.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+:HL["/fonts/fraunces-italic.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+:HL["/images/akshay-seated.webp","image",{"fetchPriority":"high"}]
+:HL["/images/akshay-empty-chair.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"M3g3HQNIHFTMC8KNAHLb9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"xCr7CZaY0x9l9TW7_7X7g","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
